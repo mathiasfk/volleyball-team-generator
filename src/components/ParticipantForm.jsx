@@ -18,6 +18,7 @@ const ParticipantForm = ({
     <div className="flex gap-2 mb-4 tour-participant-form">
       <Input
         type="text"
+        name="new-participant-name"
         placeholder={t('participants.placeholder')}
         value={newName}
         onChange={(e) => onNameChange(e.target.value)}

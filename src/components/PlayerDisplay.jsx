@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Input } from '@/components/ui/input.jsx'
@@ -23,6 +23,7 @@ const PlayerDisplay = ({
   className = '',
   onInlineNameUpdate
 }) => {
+  const inputId = useId()
   const { t } = useTranslation()
   const [isEditing, setIsEditing] = useState(false)
   const [editingName, setEditingName] = useState(participant.name)
@@ -89,7 +90,7 @@ const PlayerDisplay = ({
   return (
     <div className={`min-w-0 text-start ${className}`}>
       {isEditing ? (
-        <Input ref={inputRef} value={editingName} onChange={(e) => setEditingName(e.target.value)}
+        <Input id={inputId} ref={inputRef} value={editingName} onChange={(e) => setEditingName(e.target.value)}
           onKeyDown={handleKeyDown} onBlur={handleBlur} aria-label={t('participants.edit') + ': ' + participant.name}
           className="min-w-0 w-full bg-card border-input" />
       ) : onInlineNameUpdate ? (
