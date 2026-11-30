@@ -26,7 +26,7 @@ const PlayerDisplay = ({
   const inputId = useId()
   const { t } = useTranslation()
   const [isEditing, setIsEditing] = useState(false)
-  const [editingName, setEditingName] = useState(participant.name)
+  const [editingName, setEditingName] = useState('')
   const inputRef = useRef(null)
 
   useEffect(() => {
@@ -35,13 +35,6 @@ const PlayerDisplay = ({
       inputRef.current.select()
     }
   }, [isEditing])
-
-  // Sync editingName with participant.name when not editing
-  useEffect(() => {
-    if (!isEditing) {
-      setEditingName(participant.name)
-    }
-  }, [participant.name, isEditing])
 
   const handleNameClick = () => {
     if (onInlineNameUpdate) {
@@ -69,7 +62,6 @@ const PlayerDisplay = ({
 
   const handleCancel = () => {
     setIsEditing(false)
-    setEditingName(participant.name)
   }
 
   const handleKeyDown = (e) => {
