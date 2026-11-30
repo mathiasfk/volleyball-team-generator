@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button.jsx'
@@ -32,19 +32,21 @@ const EditParticipantDialog = ({
   const [skillLevel, setSkillLevel] = useState(1)
   const [role, setRole] = useState('any')
 
-  // Update local state when participant changes or dialog opens
-  useEffect(() => {
-    if (open && participant) {
-      setName(participant.name || '')
-      const weight = participant.weight || 1.0
+  const activeParticipant = open ? participant : null
+  const [previousParticipant, setPreviousParticipant] = useState(null)
+
+  if (activeParticipant !== previousParticipant) {
+    setPreviousParticipant(activeParticipant)
+    if (activeParticipant) {
+      setName(activeParticipant.name || '')
+      const weight = activeParticipant.weight || 1.0
       // Map weight to slider position: 0.5 -> 0, 1.0 -> 1, 1.5 -> 2
       if (weight <= 0.5) setSkillLevel(0)
       else if (weight >= 1.5) setSkillLevel(2)
       else setSkillLevel(1)
-      // Set role, default to 'any' if not specified
-      setRole(participant.role || 'any')
+      setRole(activeParticipant.role || 'any')
     }
-  }, [open, participant])
+  }
 
   const handleSave = () => {
     // Map slider position to weight: 0 -> 0.5, 1 -> 1.0, 2 -> 1.5
