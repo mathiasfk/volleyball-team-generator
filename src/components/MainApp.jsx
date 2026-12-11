@@ -286,7 +286,6 @@ function MainApp() {
     const participantId = Date.now().toString()
 
     gtag('event', 'add_participant', {
-      'participant_name': formattedName,
       'is_empty': isEmpty,
       'is_duplicate': isDuplicate,
       'id': participantId
@@ -347,7 +346,6 @@ function MainApp() {
 
   const openEditDialog = (participant) => {
     gtag('event', 'edit_participant_start', {
-      'previous_name': participant.name,
       'id': participant.id
     });
 
@@ -361,7 +359,6 @@ function MainApp() {
     const isEmpty = isEmptyName(updates.name)
 
     gtag('event', 'edit_participant_save', {
-      'new_name': formattedName,
       'new_weight': updates.weight,
       'new_role': updates.role,
       'is_empty': isEmpty,
@@ -401,7 +398,6 @@ function MainApp() {
     const isEmpty = isEmptyName(newName)
 
     gtag('event', 'inline_edit_participant_name', {
-      'new_name': formattedName,
       'is_empty': isEmpty,
       'is_duplicate': isDuplicate,
       'id': id

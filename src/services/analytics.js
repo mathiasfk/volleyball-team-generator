@@ -25,8 +25,11 @@ const getCurrentLanguage = () => {
 export const gtag = (...args) => {
   // Check if this is an event call (first arg is 'event')
   if (args[0] === 'event' && args[1] && typeof args[1] === 'string' && args[2] && typeof args[2] === 'object') {
-    // Add current language to event parameters
     const eventParams = { ...args[2] };
+    // Keep roster names out of the data layer and debug logging, even if a caller reintroduces them.
+    delete eventParams.participant_name;
+    delete eventParams.previous_name;
+    delete eventParams.new_name;
     eventParams.language = getCurrentLanguage();
     args[2] = eventParams;
   }

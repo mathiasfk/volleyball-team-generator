@@ -91,7 +91,6 @@ const EditParticipantDialog = ({
     if (participant) {
       gtag('event', 'edit_participant_skill_level_change', {
         participant_id: participant.id,
-        participant_name: participant.name,
         skill_level_index: newSkillLevel,
         skill_level_label: skillLabel,
         weight: weight,
@@ -107,7 +106,6 @@ const EditParticipantDialog = ({
       const roleLabel = t(`role.${newRole}`)
       gtag('event', 'edit_participant_role_change', {
         participant_id: participant.id,
-        participant_name: participant.name,
         role: newRole,
         role_label: roleLabel,
       })
