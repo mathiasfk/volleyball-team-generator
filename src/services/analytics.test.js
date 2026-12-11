@@ -1,11 +1,21 @@
 // @vitest-environment happy-dom
-import { afterEach, describe, expect, it, vi } from 'vitest'
-
-import { gtag } from './analytics.js'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@/i18n.js', () => ({ default: { language: 'pt' } }))
 
 describe('analytics event privacy', () => {
+  let gtag
+
+  beforeAll(async () => {
+    const appendChild = vi.spyOn(document.head, 'appendChild').mockImplementation(node => node)
+    try {
+      const analytics = await import('./analytics.js')
+      gtag = analytics.gtag
+    } finally {
+      appendChild.mockRestore()
+    }
+  })
+
   afterEach(() => {
     window.dataLayer.length = 0
     vi.restoreAllMocks()
