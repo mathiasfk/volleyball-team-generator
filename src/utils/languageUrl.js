@@ -1,17 +1,20 @@
 // Keep these codes aligned with the locale files and the static multilingual build.
 export const supportedLanguages = ['en', 'pt', 'es', 'zh', 'hi', 'ar', 'fr', 'de', 'id', 'tr', 'ja', 'ru', 'fa', 'ur', 'bn', 'uk', 'it', 'sr', 'tl', 'nb', 'th']
 
-export const languagePath = (lang) => lang === 'en' ? '/' : `/${lang}/`
+const basePath = import.meta.env?.BASE_URL || '/'
+export const languagePath = (lang) => lang === 'en' ? basePath : `${basePath}${lang}/`
 
 // Only the home pages represent language routes; leave unrelated paths alone.
 export function languageFromPath(pathname) {
+  if (!pathname.startsWith(basePath)) return null
+  pathname = pathname.slice(basePath.length - 1)
   if (pathname === '/') return 'en'
   const match = pathname.match(/^\/([a-z]{2})\/?$/)
   return match && supportedLanguages.includes(match[1]) ? match[1] : null
 }
 
 export function legacyLanguageUrl(location) {
-  if (location.pathname !== '/') return null
+  if (location.pathname !== basePath) return null
   const url = new URL(location.href)
   const lang = url.searchParams.get('lang')
   if (!supportedLanguages.includes(lang)) return null

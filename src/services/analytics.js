@@ -1,6 +1,7 @@
 import i18n from '@/i18n.js'
 
 // Initialize Google Analytics
+const isPreview = import.meta.env.BASE_URL !== '/'
 const GA_MEASUREMENT_ID = 'G-VCDCC5PG64';
 const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
 
@@ -23,6 +24,7 @@ const getCurrentLanguage = () => {
 
 // Analytics wrapper function
 export const gtag = (...args) => {
+  if (isPreview) return
   // Check if this is an event call (first arg is 'event')
   if (args[0] === 'event' && args[1] && typeof args[1] === 'string' && args[2] && typeof args[2] === 'object') {
     const eventParams = { ...args[2] };
@@ -59,4 +61,4 @@ script.onload = () => {
   gtag('config', GA_MEASUREMENT_ID, { 'debug_mode': isLocalhost });
 };
 
-document.head.appendChild(script);
+if (!isPreview) document.head.appendChild(script);

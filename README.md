@@ -70,3 +70,19 @@ This application was developed to be simple and effective. Improvement suggestio
 
 **Developed with ❤️ to simplify volleyball game organization**
 
+
+### Pull request previews
+
+GitHub Pages stays on the **GitHub Actions** source. Once the workflows are on
+`main`, a PR from a branch in this repository gets a public preview at
+`/preview/pr-<number>/` and a link in the PR discussion after deployment.
+Preview builds have read-only repository access. The Pages workflow publishes
+their static output alongside a fresh build of `main`; it does not execute PR
+code. Fork PRs are not deployed.
+
+Each deployment only includes the current revisions of open PRs. Closing or
+merging a PR triggers a fresh deployment without its preview. Preview build
+artifacts expire after 30 days; rerun the preview build if an open PR still
+needs an expired preview. The preview is marked `noindex`, does not send
+production analytics, and keeps its test roster separate from the production
+roster in the browser. Do not enter real names in a preview.

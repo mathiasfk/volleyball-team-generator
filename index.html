@@ -8,9 +8,11 @@
       (() => {
         let preference = 'system';
         try {
-          const saved = localStorage.getItem('volleyball-theme');
+          const base = '%BASE_URL%';
+          const themeKey = base === '/' ? 'volleyball-theme' : base + ':volleyball-theme';
+          const saved = localStorage.getItem(themeKey);
           if (['light', 'dark', 'system'].includes(saved)) preference = saved;
-          else if (saved !== null) localStorage.removeItem('volleyball-theme');
+          else if (saved !== null) localStorage.removeItem(themeKey);
         } catch (_) { /* Storage may be unavailable. */ }
         const dark = preference === 'dark' || (preference === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         const theme = dark ? 'dark' : 'light';
