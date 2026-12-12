@@ -215,7 +215,6 @@ function updateHTMLForLanguage(html, lang, translation) {
     html = html
       .replace(/<meta name="robots"[^>]*>/gi, '')
       .replace('</head>', '  <meta name="robots" content="noindex, nofollow" />\n  </head>')
-      .replace(/<script\b[^>]*src="https:\/\/t\.contentsquare\.net\/[^"]+"[^>]*><\/script>/g, '')
       .replace(/<link rel="manifest"[^>]*>/g, '')
   }
   return html
