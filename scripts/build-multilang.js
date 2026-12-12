@@ -4,6 +4,10 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 import { supportedLanguages as languages } from '../src/utils/languageUrl.js'
+import { previewBase } from './preview-base.js'
+
+const basePath = previewBase()
+const isPreview = basePath !== '/'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -207,6 +211,12 @@ function updateHTMLForLanguage(html, lang, translation) {
   const structuredDataReplacement = `<!-- Structured Data -->\n    <script type="application/ld+json">\n    ${structuredDataJson}\n    </script>`
   html = html.replace(structuredDataPattern, structuredDataReplacement)
   
+  if (isPreview) {
+    html = html
+      .replace(/<meta name="robots"[^>]*>/gi, '')
+      .replace('</head>', '  <meta name="robots" content="noindex, nofollow" />\n  </head>')
+      .replace(/<link rel="manifest"[^>]*>/g, '')
+  }
   return html
 }
 
@@ -216,13 +226,14 @@ function createRedirectHTML() {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0; url=/" />
+    <meta http-equiv="refresh" content="0; url=${basePath}" />
+    ${isPreview ? '<meta name="robots" content="noindex, nofollow" />' : ''}
     <script>
-      window.location.replace('/');
+      window.location.replace('${basePath}');
     </script>
   </head>
   <body>
-    <p>Redirecting to <a href="/">home page</a>...</p>
+    <p>Redirecting to <a href="${basePath}">home page</a>...</p>
   </body>
 </html>`
 }
@@ -244,6 +255,8 @@ async function buildMultilang() {
     process.exit(1)
   }
   
+  if (isPreview) fs.rmSync(path.join(distDir, 'sitemap.xml'), { force: true })
+
   // Step 2: Read the generated index.html
   const indexPath = path.join(distDir, 'index.html')
   if (!fs.existsSync(indexPath)) {

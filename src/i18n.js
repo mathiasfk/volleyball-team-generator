@@ -17,6 +17,10 @@ const resources = Object.entries(localeFiles).reduce((acc, [path, module]) => {
   return acc
 }, {})
 
+const languageKey = import.meta.env.BASE_URL === '/'
+  ? 'i18nextLng'
+  : `${import.meta.env.BASE_URL}:i18nextLng`
+
 // Indexable home pages always derive their language from their path.
 const detectLanguage = () => {
   const pathLanguage = languageFromPath(window.location.pathname)
@@ -26,7 +30,7 @@ const detectLanguage = () => {
   const supportedLangs = Object.keys(resources)
   const urlLang = new URLSearchParams(window.location.search).get('lang')
   if (supportedLangs.includes(urlLang)) return urlLang
-  const savedLang = window.localStorage.getItem('i18nextLng')
+  const savedLang = window.localStorage.getItem(languageKey)
   if (supportedLangs.includes(savedLang)) return savedLang
   const browserLang = window.navigator.language?.slice(0, 2)
   return supportedLangs.includes(browserLang) ? browserLang : 'en'
@@ -46,7 +50,7 @@ i18n
 
 // Save language changes to localStorage
 i18n.on('languageChanged', (lng) => {
-  window.localStorage.setItem('i18nextLng', lng)
+  window.localStorage.setItem(languageKey, lng)
 })
 
 export default i18n

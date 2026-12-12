@@ -8,9 +8,11 @@
       (() => {
         let preference = 'system';
         try {
-          const saved = localStorage.getItem('volleyball-theme');
+          const base = '%BASE_URL%';
+          const themeKey = base === '/' ? 'volleyball-theme' : base + ':volleyball-theme';
+          const saved = localStorage.getItem(themeKey);
           if (['light', 'dark', 'system'].includes(saved)) preference = saved;
-          else if (saved !== null) localStorage.removeItem('volleyball-theme');
+          else if (saved !== null) localStorage.removeItem(themeKey);
         } catch (_) { /* Storage may be unavailable. */ }
         const dark = preference === 'dark' || (preference === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         const theme = dark ? 'dark' : 'light';
@@ -159,12 +161,8 @@
     }
     </script>
 
-    <!-- Hotjar -->
-    <script async src="https://t.contentsquare.net/uxa/dcdd7d74e5323.js"></script>
-
     <!-- Performance optimization -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="dns-prefetch" href="https://www.google-analytics.com">
   </head>
 
   <body>
